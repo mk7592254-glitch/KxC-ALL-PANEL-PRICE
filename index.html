@@ -529,9 +529,9 @@
 <body oncontextmenu="return false;">
 
     <div class="vbg">
-        <video id="bgVideo" autoplay muted loop playsinline>
-    <source src="https://cdn.discordapp.com/attachments/1525459032545169529/1530131339083386900/ssstik.io_akira10xsr_1784882102070.mp4?ex=6a64755b&is=6a6323db&hm=9d3d169b9c659ab8b21a8519dadb486a9a43f1ac7b2e1d0ecf37ce387b49a501&" type="video/mp4">
-  </video>
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="akira.mp4" type="video/mp4">
+        </video>
     </div>
     <div class="noise"></div>
 
@@ -597,37 +597,24 @@
     </div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            var video = document.getElementById("bgVideo");
-            if (video) {
-                video.muted = true;
-                video.play().catch(function() {
-                    document.body.addEventListener('click', function() {
-                        video.play();
-                    }, {
-                        once: true
-                    });
-                });
-            }
-
-            var unmuteAndPlay = function() {
-                video.muted = false;
-                video.play();
-            };
-            document.body.addEventListener('click', unmuteAndPlay, {
-                once: true
-            });
-            document.body.addEventListener('touchstart', unmuteAndPlay, {
-                once: true
-            });
+        window.addEventListener('DOMContentLoaded', (event) => {
+        var video = document.getElementById('bg-video');
+        if (video) {
+        // পেজে যেকোনো জায়গায় একবার ক্লিক বা টাচ করলেই সাউন্ড অন হয়ে প্লে হবে
+        document.body.addEventListener('click', function() {
+        video.muted = false;
+        video.play();
+        }, { once: true });
+        }
         });
+
+        // ইনস্পেক্ট ও রাইট ক্লিক প্রোটেকশন
         document.onkeydown = function(e) {
-            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85)) return false;
-            return true;
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85) || (e.ctrlKey && e.keyCode == 83)) return false;
         };
         document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-            return false;
+        e.preventDefault();
+        return false;
         });
     </script>
 </body>
