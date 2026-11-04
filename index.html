@@ -1,3 +1,66 @@
+<style>
+/* Click to Enter Overlay Style */
+#enter-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(2, 6, 4, 0.98);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+}
+.enter-content { text-align: center; }
+.enter-content h1 {
+    color: var(--neon-primary, #00ff66);
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+#enter-btn {
+    background: transparent;
+    color: var(--neon-primary, #00ff66);
+    border: 2px solid var(--neon-primary, #00ff66);
+    padding: 14px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+#enter-btn:hover {
+    background: var(--neon-primary, #00ff66);
+    color: #000;
+    box-shadow: 0 0 25px var(--neon-primary, #00ff66);
+}
+</style>
+
+<div id="enter-overlay">
+    <div class="enter-content">
+        <h1>KAIUM X CHEATS</h1>
+        <button id="enter-btn">CLICK TO ENTER SYSTEM</button>
+    </div>
+</div>
+
+<script>
+const enterBtn = document.getElementById('enter-btn');
+const enterOverlay = document.getElementById('enter-overlay');
+const video = document.getElementById('bg-video');
+
+if (enterBtn && enterOverlay) {
+    enterBtn.addEventListener('click', function() {
+        if (video) {
+            video.muted = false; 
+            video.play().catch(err => console.log(err));
+        }
+        // Click korar sathe sathe overlay ta screen theke puro sorie/delele kore dibe
+        enterOverlay.remove();
+    });
+}
+</script>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -530,7 +593,7 @@
 
     <div class="vbg">
         <video autoplay muted loop playsinline id="bg-video">
-            <source src="akira.mp4" type="video/mp4">
+            <source src="lolo.mp4" type="video/mp4">
         </video>
     </div>
     <div class="noise"></div>
@@ -547,14 +610,13 @@
             <div class="hero-eyebrow">DEVELOPED BY — KAIUM X!TER </div>
             <h1 class="hero-title">
                 <span class="line1">KxC</span>
-                <span class="line2">ALL PANEL PRICE</span>
+                <span class="line2">ANY PANEL ERROR FIX</span>
             </h1>
-            <p class="hero-sub">🛒 ᴄʟɪᴄᴋ ᴠɪᴇᴡ ᴘʀᴏᴅᴜᴄᴛꜱ ᴛᴏ ᴠɪᴇᴡ ᴏᴜʀ ᴘʀᴏᴅᴜᴄᴛꜱ.</p>
+            <p class="hero-sub">⚙️ ᴄʟɪᴄᴋ ᴇʀʀᴏʀ ꜰɪx ᴛᴏ ɢᴇᴛ ᴇʀʀᴏʀ ꜰɪx ᴛᴏᴏʟꜱ</p>
 
             <div class="cta-group">
-                <a href="store.html" class="btn-primary">View Products <span class="arrow">&rarr;</span></a>
-                <a href="https://discord.gg/DPv5DRuRcc" target="_blank" class="btn-ghost">Join Discord</a>
-                <a href="https://t.me/+Yj4CMsM8id9jYWRl" target="_blank" class="btn-ghost">Join Telegram</a>
+                <a href="store.html" class="btn-primary">ERROR FIX <span class="arrow">&rarr;</span></a>
+                <a href="https://discord.gg/Uum8SUN4qR" target="_blank" class="btn-ghost">Join Discord</a>
             </div>
 
             <div class="stats-bar">
@@ -566,23 +628,7 @@
         </section>
 
         <section class="features">
-            <div class="section-label">What We Offer</div>
-            <h2 class="section-title">Everything You Need</h2>
-            <div class="cards">
-                <div class="feat-card">
-                    <div class="feat-icon">🛡️</div>
-                    <div class="feat-name">Trusted Community</div>
-                    <div class="feat-desc">Join thousands of verified users relying on our secure, optimized panels for superior gaming performance.</div>
-                </div>
-                <div class="feat-card">
-                    <div class="feat-icon">⚡</div>
-                    <div class="feat-name">Pro Dashboard</div>
-                    <div class="feat-desc">Clean, bloat-free interface engineered for high-end functionality. Real-time updates, zero lag, full control.</div>
-                </div>
-                <div class="feat-card">
-                    <div class="feat-icon">🤝</div>
-                    <div class="feat-name">Active Support</div>
-                    <div class="feat-desc">Dedicated developers providing premium tools, optimized emulators, and verified Discord network support.</div>
+           
                 </div>
             </div>
         </section>
@@ -596,27 +642,26 @@
         </footer>
     </div>
 
-    <script>
-        window.addEventListener('DOMContentLoaded', (event) => {
-        var video = document.getElementById('bg-video');
-        if (video) {
-        // পেজে যেকোনো জায়গায় একবার ক্লিক বা টাচ করলেই সাউন্ড অন হয়ে প্লে হবে
-        document.body.addEventListener('click', function() {
-        video.muted = false;
-        video.play();
-        }, { once: true });
-        }
-        });
+        <script>
+            window.addEventListener('DOMContentLoaded', (event) => {
+            var video = document.getElementById('bg-video');
+            if (video) {
+            // পেজে যেকোনো জায়গায় একবার ক্লিক বা টাচ করলেই সাউন্ড অন হয়ে প্লে হবে
+            document.body.addEventListener('click', function() {
+            video.muted = false;
+            video.play();
+            }, { once: true });
+            }
+            });
 
-        // ইনস্পেক্ট ও রাইট ক্লিক প্রোটেকশন
-        document.onkeydown = function(e) {
-        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85) || (e.ctrlKey && e.keyCode == 83)) return false;
-        };
-        document.addEventListener('contextmenu', function(e) {
-        e.preventDefault();
-        return false;
-        });
-    </script>
+            // ইনস্পেক্ট ও রাইট ক্লিক প্রোটেকশন
+            document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85) || (e.ctrlKey && e.keyCode == 83)) return false;
+            };
+            document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+            });
+        </script>
 </body>
-
 </html>
