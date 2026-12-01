@@ -1,75 +1,85 @@
-<style>
-/* Click to Enter Overlay Style */
-#enter-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(2, 6, 4, 0.98);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999999;
-}
-.enter-content { text-align: center; }
-.enter-content h1 {
-    color: var(--neon-primary, #00ff66);
-    font-family: 'Syne', sans-serif;
-    font-size: 28px;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-}
-#enter-btn {
-    background: transparent;
-    color: var(--neon-primary, #00ff66);
-    border: 2px solid var(--neon-primary, #00ff66);
-    padding: 14px 35px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: 0.3s;
-}
-#enter-btn:hover {
-    background: var(--neon-primary, #00ff66);
-    color: #000;
-    box-shadow: 0 0 25px var(--neon-primary, #00ff66);
-}
-</style>
-
-<div id="enter-overlay">
-    <div class="enter-content">
-        <h1>KAIUM X CHEATS</h1>
-        <button id="enter-btn">CLICK TO ENTER SYSTEM</button>
-    </div>
-</div>
-
-<script>
-const enterBtn = document.getElementById('enter-btn');
-const enterOverlay = document.getElementById('enter-overlay');
-const video = document.getElementById('bg-video');
-
-if (enterBtn && enterOverlay) {
-    enterBtn.addEventListener('click', function() {
-        if (video) {
-            video.muted = false; 
-            video.play().catch(err => console.log(err));
-        }
-        // Click korar sathe sathe overlay ta screen theke puro sorie/delele kore dibe
-        enterOverlay.remove();
-    });
-}
-</script>
 <!DOCTYPE html>
 <html lang="en">
+
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAIUM x CHEATS | Official Platform</title>
+    <title>SAFAx x CHEATS | Official Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        /* Intro Overlay Screen */
+        #entry-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #020604;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+            #entry-overlay.hidden {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+        .entry-sub {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #8b9ca5;
+        }
+
+        #enter-btn {
+            background: transparent;
+            color: #00ff66;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            padding: 18px 40px;
+            border: 2px solid #00ff66;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            #enter-btn:hover {
+                background: #00ff66;
+                color: #020604;
+                box-shadow: 0 0 30px rgba(0, 255, 102, 0.8);
+                transform: scale(1.05);
+            }
+
+        /* Main Site Locked Until Enter */
+        body.locked {
+            overflow: hidden;
+        }
+
+            body.locked .wrap,
+            body.locked .vbg,
+            body.locked .noise {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+        .wrap,
+        .vbg,
+        .noise {
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
         *,
         *::before,
         *::after {
@@ -99,9 +109,9 @@ if (enterBtn && enterOverlay) {
             overflow-x: hidden;
         }
 
-        body::-webkit-scrollbar {
-            display: none;
-        }
+            body::-webkit-scrollbar {
+                display: none;
+            }
 
         body {
             -ms-overflow-style: none;
@@ -118,21 +128,21 @@ if (enterBtn && enterOverlay) {
             pointer-events: none;
         }
 
-        .vbg video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.25;
-            mix-blend-mode: screen;
-            filter: hue-rotate(90deg) saturate(1.5);
-        }
+            .vbg video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                opacity: 0.25;
+                mix-blend-mode: screen;
+                filter: hue-rotate(90deg) saturate(1.5);
+            }
 
-        .vbg::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(0, 255, 102, 0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 10% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 60%), linear-gradient(180deg, rgba(2, 6, 4, 0.5) 0%, rgba(2, 6, 4, 0.95) 70%, var(--c0) 100%);
-        }
+            .vbg::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse 70% 70% at 50% 0%, rgba(0, 255, 102, 0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 10% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 60%), linear-gradient(180deg, rgba(2, 6, 4, 0.5) 0%, rgba(2, 6, 4, 0.95) 70%, var(--c0) 100%);
+            }
 
         .noise {
             position: fixed;
@@ -159,6 +169,7 @@ if (enterBtn && enterOverlay) {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
             padding: 1.5rem 3rem;
             border-bottom: 1px solid rgba(0, 255, 102, 0.1);
             backdrop-filter: blur(20px);
@@ -167,6 +178,12 @@ if (enterBtn && enterOverlay) {
             z-index: 50;
             background: rgba(2, 6, 4, 0.7);
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .nav-logo {
@@ -197,6 +214,42 @@ if (enterBtn && enterOverlay) {
             box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
         }
 
+        .sound-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: rgba(0, 255, 102, 0.08);
+            border: 1px solid rgba(0, 255, 102, 0.45);
+            border-radius: 100px;
+            color: var(--neon-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+            .sound-btn:hover {
+                background: var(--neon-primary);
+                color: #020604;
+                box-shadow: 0 0 18px rgba(0, 255, 102, 0.5);
+            }
+
+            .sound-btn.muted {
+                background: rgba(255, 255, 255, 0.04);
+                border-color: rgba(255, 255, 255, 0.2);
+                color: var(--muted);
+            }
+
+                .sound-btn.muted:hover {
+                    background: rgba(255, 255, 255, 0.12);
+                    color: var(--white);
+                    box-shadow: none;
+                }
+
         .pulse-dot {
             width: 6px;
             height: 6px;
@@ -207,11 +260,11 @@ if (enterBtn && enterOverlay) {
         }
 
         @keyframes pd {
-            0%,
-            100% {
+            0%, 100% {
                 opacity: 0.4;
                 transform: scale(1)
             }
+
             50% {
                 opacity: 1;
                 transform: scale(1.5)
@@ -257,19 +310,19 @@ if (enterBtn && enterOverlay) {
             margin-bottom: 1.5rem;
         }
 
-        .hero-title .line1 {
-            display: block;
-            color: var(--white);
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-        }
+            .hero-title .line1 {
+                display: block;
+                color: var(--white);
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
 
-        .hero-title .line2 {
-            display: block;
-            background: linear-gradient(135deg, var(--neon-secondary) 0%, #a8ffcc 50%, var(--neon-primary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 30px rgba(0, 255, 102, 0.4));
-        }
+            .hero-title .line2 {
+                display: block;
+                background: linear-gradient(135deg, var(--neon-secondary) 0%, #a8ffcc 50%, var(--neon-primary) 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 0 30px rgba(0, 255, 102, 0.4));
+            }
 
         .hero-sub {
             max-width: 550px;
@@ -308,20 +361,20 @@ if (enterBtn && enterOverlay) {
             box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
         }
 
-        .btn-primary:hover {
-            background: var(--neon-primary);
-            color: #000;
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 30px var(--neon-primary);
-        }
+            .btn-primary:hover {
+                background: var(--neon-primary);
+                color: #000;
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 0 30px var(--neon-primary);
+            }
 
-        .btn-primary .arrow {
-            transition: transform 0.3s;
-        }
+            .btn-primary .arrow {
+                transition: transform 0.3s;
+            }
 
-        .btn-primary:hover .arrow {
-            transform: translateX(6px);
-        }
+            .btn-primary:hover .arrow {
+                transform: translateX(6px);
+            }
 
         .btn-ghost {
             display: inline-flex;
@@ -342,13 +395,13 @@ if (enterBtn && enterOverlay) {
             backdrop-filter: blur(10px);
         }
 
-        .btn-ghost:hover {
-            border-color: var(--neon-secondary);
-            color: var(--neon-secondary);
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-3px);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-        }
+            .btn-ghost:hover {
+                border-color: var(--neon-secondary);
+                color: var(--neon-secondary);
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateY(-3px);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
 
         /* STATS */
 
@@ -375,13 +428,13 @@ if (enterBtn && enterOverlay) {
             transition: background 0.3s;
         }
 
-        .stat-item:last-child {
-            border-right: none;
-        }
+            .stat-item:last-child {
+                border-right: none;
+            }
 
-        .stat-item:hover {
-            background: rgba(0, 255, 102, 0.05);
-        }
+            .stat-item:hover {
+                background: rgba(0, 255, 102, 0.05);
+            }
 
         .stat-val {
             font-family: 'Syne', sans-serif;
@@ -457,26 +510,26 @@ if (enterBtn && enterOverlay) {
             overflow: hidden;
         }
 
-        .feat-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(0, 255, 102, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.4s;
-            pointer-events: none;
-        }
+            .feat-card::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at center, rgba(0, 255, 102, 0.1) 0%, transparent 70%);
+                opacity: 0;
+                transition: opacity 0.4s;
+                pointer-events: none;
+            }
 
-        .feat-card:hover {
-            background: #081a0d;
-            transform: translateY(-5px);
-            z-index: 2;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-        }
+            .feat-card:hover {
+                background: #081a0d;
+                transform: translateY(-5px);
+                z-index: 2;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            }
 
-        .feat-card:hover::before {
-            opacity: 1;
-        }
+                .feat-card:hover::before {
+                    opacity: 1;
+                }
 
         .feat-icon {
             width: 56px;
@@ -538,36 +591,38 @@ if (enterBtn && enterOverlay) {
             text-transform: uppercase;
         }
 
-        .footer-brand span {
-            color: var(--neon-primary);
-            font-weight: 800;
-        }
+            .footer-brand span {
+                color: var(--neon-primary);
+                font-weight: 800;
+            }
 
         .footer-links {
             display: flex;
             gap: 2rem;
         }
 
-        .footer-links a {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted);
-            text-decoration: none;
-            letter-spacing: 0.05em;
-            transition: all 0.3s;
-        }
+            .footer-links a {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: var(--muted);
+                text-decoration: none;
+                letter-spacing: 0.05em;
+                transition: all 0.3s;
+            }
 
-        .footer-links a:hover {
-            color: var(--neon-primary);
-        }
+                .footer-links a:hover {
+                    color: var(--neon-primary);
+                }
 
         @media (max-width: 900px) {
             .cards {
                 grid-template-columns: 1fr;
             }
+
             .stats-bar {
                 flex-direction: column;
             }
+
             .stat-item {
                 border-right: none;
                 border-bottom: 1px solid rgba(0, 255, 102, 0.1);
@@ -578,90 +633,177 @@ if (enterBtn && enterOverlay) {
             nav {
                 padding: 1rem;
             }
+
+            .nav-logo {
+                font-size: 1rem;
+            }
+
+            .nav-pill {
+                padding: 6px 10px;
+                font-size: 0.65rem;
+            }
+
+            .sound-btn {
+                padding: 6px 10px;
+                font-size: 0.65rem;
+            }
+
             footer {
                 flex-direction: column;
                 text-align: center;
             }
+
             .hero-title {
                 font-size: 3rem;
+            }
+
+            #enter-btn {
+                font-size: 1rem;
+                padding: 14px 24px;
+                letter-spacing: 2px;
             }
         }
     </style>
 </head>
 
-<body oncontextmenu="return false;">
+<body class="locked" oncontextmenu="return false;">
+
+    <div id="entry-overlay">
+        <span class="entry-sub">SAFAx x CHEATS</span>
+        <button id="enter-btn" type="button" onclick="enterSite()">CLICK HERE TO ENTER</button>
+    </div>
 
     <div class="vbg">
         <video autoplay muted loop playsinline id="bg-video">
-            <source src="lolo.mp4" type="video/mp4">
+            <source src="akira.mp4" type="video/mp4">
         </video>
     </div>
     <div class="noise"></div>
 
     <div class="wrap">
         <nav>
-            <div class="nav-logo">KAIUM x CHEATS</div>
-            <div class="nav-pill">
-                <span class="pulse-dot"></span> System Online
+            <div class="nav-logo">SAFAx x CHEATS</div>
+            <div class="nav-right">
+                <button id="sound-toggle-btn" class="sound-btn muted" type="button" onclick="toggleSound()">
+                    <span id="sound-icon">🔇</span>
+                    <span id="sound-text">SOUND OFF</span>
+                </button>
+                <div class="nav-pill">
+                    <span class="pulse-dot"></span> System Online
+                </div>
             </div>
         </nav>
 
         <section class="hero">
-            <div class="hero-eyebrow">DEVELOPED BY — KAIUM X!TER </div>
+            <div class="hero-eyebrow">DEVELOPED BY — SAFAx X!TER </div>
             <h1 class="hero-title">
-                <span class="line1">KxC</span>
-                <span class="line2">ANY PANEL ERROR FIX</span>
+                <span class="line1">SxC</span>
+                <span class="line2">ALL PANEL PRICE</span>
             </h1>
-            <p class="hero-sub">⚙️ ᴄʟɪᴄᴋ ᴇʀʀᴏʀ ꜰɪx ᴛᴏ ɢᴇᴛ ᴇʀʀᴏʀ ꜰɪx ᴛᴏᴏʟꜱ</p>
+            <p class="hero-sub">🛒 ᴄʟɪᴄᴋ ᴠɪᴇᴡ ᴘʀᴏᴅᴜᴄᴛꜱ ᴛᴏ ᴠɪᴇᴡ ᴏᴜʀ ᴘʀᴏᴅᴜᴄᴛꜱ.</p>
 
             <div class="cta-group">
-                <a href="store.html" class="btn-primary">ERROR FIX <span class="arrow">&rarr;</span></a>
-                <a href="https://discord.gg/Uum8SUN4qR" target="_blank" class="btn-ghost">Join Discord</a>
+                <a href="store.html" class="btn-primary">View Products <span class="arrow">&rarr;</span></a>
+                <a href="https://discord.gg/Xy6EBwcZCF" target="_blank" class="btn-ghost">Join Discord</a>
+                <a href="https://t.me/+waPOQNJc1ANjNmU1" target="_blank" class="btn-ghost">Join Telegram</a>
             </div>
 
             <div class="stats-bar">
-                <div class="stat-item"><span class="stat-val">OB54</span><span class="stat-label">Latest Update</span></div>
+                <div class="stat-item"><span class="stat-val">OB55</span><span class="stat-label">Latest Update</span></div>
                 <div class="stat-item"><span class="stat-val">24/7</span><span class="stat-label">Support</span></div>
                 <div class="stat-item"><span class="stat-val">100%</span><span class="stat-label">Undetected</span></div>
-                <div class="stat-item"><span class="stat-val">ᴋxᴄ</span><span class="stat-label">DEVELOPED BY KAIUM X!TER</> </span></div>
+                <div class="stat-item"><span class="stat-val">sxc</span><span class="stat-label">DEVELOPED BY SAFAx X!TER</span></div>
             </div>
         </section>
 
         <section class="features">
-           
+            <div class="section-label">What We Offer</div>
+            <h2 class="section-title">Everything You Need</h2>
+            <div class="cards">
+                <div class="feat-card">
+                    <div class="feat-icon">🛡️</div>
+                    <div class="feat-name">Trusted Community</div>
+                    <div class="feat-desc">Join thousands of verified users relying on our secure, optimized panels for superior gaming performance.</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">⚡</div>
+                    <div class="feat-name">Pro Dashboard</div>
+                    <div class="feat-desc">Clean, bloat-free interface engineered for high-end functionality. Real-time updates, zero lag, full control.</div>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">🤝</div>
+                    <div class="feat-name">Active Support</div>
+                    <div class="feat-desc">Dedicated developers providing premium tools, optimized emulators, and verified Discord network support.</div>
                 </div>
             </div>
         </section>
 
         <footer>
-            <div class="footer-brand">© 2026 <span>KAIUM x CHEATS</span> — Official Bangladesh Network</div>
+            <div class="footer-brand">© 2026 <span>SAFAx x CHEATS</span> — Official  Network</div>
             <div class="footer-links">
-                <a href="https://discord.gg/AcsSjS245b" target="_blank">Discord</a>
-                <a href="https://www.youtube.com/@kxc8899" target="_blank">YouTube</a>
-                </div>
+                <a href="https://https://discord.gg/Xy6EBwcZCF" target="_blank">Discord</a>
+                <a href="https://www.youtube.com/@safax6677" target="_blank">YouTube</a>
+            </div>
         </footer>
     </div>
 
-        <script>
-            window.addEventListener('DOMContentLoaded', (event) => {
-            var video = document.getElementById('bg-video');
-            if (video) {
-            // পেজে যেকোনো জায়গায় একবার ক্লিক বা টাচ করলেই সাউন্ড অন হয়ে প্লে হবে
-            document.body.addEventListener('click', function() {
-            video.muted = false;
-            video.play();
-            }, { once: true });
-            }
-            });
+    <script>
+        function updateSoundButton(isMuted) {
+        const btn = document.getElementById('sound-toggle-btn');
+        const icon = document.getElementById('sound-icon');
+        const text = document.getElementById('sound-text');
+        if (!btn || !icon || !text) return;
 
-            // ইনস্পেক্ট ও রাইট ক্লিক প্রোটেকশন
-            document.onkeydown = function(e) {
-            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85) || (e.ctrlKey && e.keyCode == 83)) return false;
-            };
-            document.addEventListener('contextmenu', function(e) {
-            e.preventDefault();
-            return false;
-            });
-        </script>
+        if (isMuted) {
+        btn.classList.add('muted');
+        icon.textContent = '🔇';
+        text.textContent = 'SOUND OFF';
+        } else {
+        btn.classList.remove('muted');
+        icon.textContent = '🔊';
+        text.textContent = 'SOUND ON';
+        }
+        }
+
+        function toggleSound() {
+        const video = document.getElementById('bg-video');
+        if (!video) return;
+
+        video.muted = !video.muted;
+        if (!video.muted) {
+        video.play().catch(() => {});
+        }
+        updateSoundButton(video.muted);
+        }
+
+        function enterSite() {
+        const overlay = document.getElementById('entry-overlay');
+        const video = document.getElementById('bg-video');
+
+        document.body.classList.remove('locked');
+        if (overlay) {
+        overlay.classList.add('hidden');
+        }
+
+        if (video) {
+        video.muted = false;
+        updateSoundButton(false);
+        video.play().catch(() => {
+        video.muted = true;
+        updateSoundButton(true);
+        });
+        }
+        }
+
+        // ইনস্পেক্ট ও রাইট ক্লিক প্রোটেকশন
+        document.onkeydown = function(e) {
+        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) || (e.ctrlKey && e.keyCode == 85) || (e.ctrlKey && e.keyCode == 83)) return false;
+        };
+        document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+        });
+    </script>
 </body>
+
 </html>
